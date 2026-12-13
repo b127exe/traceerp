@@ -1,11 +1,11 @@
 
 <div align="center">
     <a href="https://frappe.io/erpnext">
-	<img src="./erpnext/public/images/v16/erpnext.svg" alt="ERPNext Logo" height="80px" width="80px"/>
+	<img src="./erpnext/public/images/erpnext-logo.png" alt="Trace ERP Logo" height="80px" width="80px"/>
     </a>
-    <h2>ERPNext</h2>
+    <h2>Trace ERP</h2>
     <div align="center">
-        <p>Powerful, Intuitive and Open-Source ERP</p>
+        <p>Powerful, Intuitive and Open-Source ERP System</p>
     </div>
 
 [![Learn on Frappe School](https://img.shields.io/badge/Frappe%20School-Learn%20ERPNext-blue?style=flat-square)](https://frappe.school)<br><br>
@@ -15,40 +15,45 @@
 </div>
 
 <div align="center">
-	<img src="./erpnext/public/images/v16/hero_image.png" alt="ERPNext Hero Image"/>
+	<img src="./erpnext/public/images/v16/hero_image.png" alt="Trace ERP Hero Image"/>
 </div>
 
 <div align="center">
+	<p>
 	<a href="https://erpnext-demo.frappe.cloud/api/method/erpnext_demo.erpnext_demo.auth.login_demo">Live Demo</a>
 	-
 	<a href="https://frappe.io/erpnext">Website</a>
 	-
 	<a href="https://docs.frappe.io/erpnext/">Documentation</a>
+	</p>
 </div>
 
-## ERPNext
+> **📦 Deployment:** end-to-end setup instructions for **development and production** live in
+> [`trace_docker/DEPLOYMENT.md`](../trace_docker/DEPLOYMENT.md). Contributor and branding rules: [`AGENTS.md`](AGENTS.md).
+
+## Trace ERP
 
 100% Open-Source ERP System to help you run your business.
 
 ### Motivation
 
-Running a business is a complex task - handling invoices, tracking stock, managing personnel, and other daily operations. In a market where software is sold separately to manage each of these tasks, ERPNext does all of the above and more, for free.
+Running a business is a complex task - handling invoices, tracking stock, managing personnel, and other daily operations. In a market where software is sold separately to manage each of these tasks, Trace ERP does all of the above and more, for free.
 
 ### Key Features
 
-- **Accounting**: All the tools you need to manage cash flow in one place, right from recording transactions to summarizing and analyzing financial reports.
-- **Order Management**: Track inventory levels, replenish stock, and manage sales orders, customers, suppliers, shipments, deliverables, and order fulfillment.
-- **Manufacturing**: Simplifies the production cycle, helps track material consumption, exhibits capacity planning, handles subcontracting, and more!
-- **Asset Management**: From purchase to disposal, IT infrastructure to equipment. Covers every branch of your organization, all in one centralized system.
-- **Projects**: Deliver both internal and external projects on time, budget and profitability. Track tasks, timesheets, and issues by project.
+- **Accounting**: All the tools you need to manage cash flow in your business, from recording transactions to summarizing and presenting financial reports.
+- **Order Management**: Track inventory levels, replenish stock, manage sales orders, customers, suppliers, shipments, deliverables, and order fulfillment.
+- **Manufacturing**: Simplifies production cycles, manage raw materials, exhibits capacity planning, facilitates subcontracting, and more!
+- **Asset Management**: Track assets, depreciation, maintenance, and insurance. Covers every branch of your organization, all centralized in one place.
+- **Projects**: Plan and execute internal and external projects efficiently. Track tasks, timesheets, and issues for every project.
 
 <details open>
 
 <summary>More</summary>
-	<img src="https://erpnext.com/files/v16_bom.png"/>
-	<img src="https://erpnext.com/files/v16_stock_summary.png"/>
-	<img src="https://erpnext.com/files/v16_job_card.png"/>
-	<img src="https://erpnext.com/files/v16_tasks.png"/>
+	<img src="https://erpnext.com/files/v16_bom.png">
+	<img src="https://erpnext.com/files/v16_stock_summary.png">
+	<img src="https://erpnext.com/files/v16_job_card.png">
+	<img src="https://erpnext.com/files/v16_tasks.png">
 </details>
 
 ### Under the Hood
@@ -58,6 +63,10 @@ Running a business is a complex task - handling invoices, tracking stock, managi
 - [**Frappe UI**](https://github.com/frappe/frappe-ui): A Vue-based UI library, to provide a modern user interface. The Frappe UI library provides a variety of components that can be used to build single-page applications on top of the Frappe Framework.
 
 ## Production Setup
+
+> **See [`trace_docker/DEPLOYMENT.md`](../trace_docker/DEPLOYMENT.md) for the full end-to-end production guide**
+> (image build → `compose.custom.yaml` → site creation → login), and [`AGENTS.md`](AGENTS.md) for the
+> docker workflow rules (snapshot sync, image tag `trace:develop`, compose project `trace`).
 
 ### Managed Hosting
 
@@ -78,7 +87,7 @@ It handles installation, setup, upgrades, monitoring, maintenance, and support o
 ### Self-Hosted
 #### Docker
 
-See [Frappe Docker Documentation](https://github.com/frappe/frappe_docker) for full documentation & FAQ on Docker setup
+See [`trace_docker/DEPLOYMENT.md`](../trace_docker/DEPLOYMENT.md) for the complete Trace ERP Docker workflow, or the upstream [Frappe Docker Documentation](https://github.com/frappe/frappe_docker) for generic FAQ.
 
 #### Prerequisites
 
@@ -92,13 +101,13 @@ See [Frappe Docker Documentation](https://github.com/frappe/frappe_docker) for f
 
 > **⚠️ Disposable demo only**
 >
-> **This setup is intended for quick evaluation. Expect to throw the environment away.** You will not be able to install custom apps to this setup. For production deployments, custom configurations, and detailed explanations, see the full documentation.
+> **This setup is intended for quick evaluation. Expect to throw the environment away.** You will not be able to install custom apps to this setup. For production deployments, custom configurations, and detailed explanations, see [`DEPLOYMENT.md`](../trace_docker/DEPLOYMENT.md).
 
 First clone the repo:
 
 ```sh
-git clone https://github.com/frappe/frappe_docker
-cd frappe_docker
+git clone pers:b127exe/trace_docker.git
+cd trace_docker
 ```
 
 Then run:
@@ -106,17 +115,21 @@ Then run:
 ```sh
 docker compose -f pwd.yml up -d
 ```
-Wait for a couple of minutes for ERPNext site to be created or check the `create-site` container logs before opening browser on port `8080`. (username: `Administrator`, password: `admin`)
+Wait for a couple of minutes for the site to be created or check the `create-site` container logs before opening browser on port `8080`. (username: `Administrator`, password: `admin`)
 
 See [Frappe Docker](https://github.com/frappe/frappe_docker/blob/main/docs/01-getting-started/03-arm64.md) for ARM based docker setup
 
-
 ## Development Setup
+
+> **Recommended: follow [`trace_docker/DEPLOYMENT.md`](../trace_docker/DEPLOYMENT.md) Part A** — it is the
+> tested, end-to-end development setup for this repository (dev container, bench, site `trace.localhost`,
+> live-editing bind mount), including troubleshooting.
+
 ### Manual Install
 
 The Easy Way: our install script for bench will install all dependencies (e.g. MariaDB). See https://github.com/frappe/bench for more details.
 
-New passwords will be created for the ERPNext "Administrator" user, the MariaDB root user, and the Frappe user (the script displays the passwords and saves them to ~/frappe_passwords.txt).
+New passwords will be created for the Trace ERP "Administrator" user, the MariaDB root user, and the frappe user (the script displays the passwords and saves them to ~/frappe_passwords.txt).
 
 
 ### Local
@@ -134,9 +147,10 @@ To setup the repository locally follow the steps mentioned below:
    bench new-site erpnext.localhost
    ```
 
-3. Get the ERPNext app and install it
+3. Get the Trace ERP app and install it
+
    ```
-   # Get the ERPNext app
+   # Get the Trace ERP app
    bench get-app https://github.com/frappe/erpnext
 
    # Install the app
@@ -147,31 +161,28 @@ To setup the repository locally follow the steps mentioned below:
 
 ## Learning and Community
 
-1. [Frappe School](https://school.frappe.io) - Learn Frappe Framework and ERPNext from the various courses by the maintainers or from the community.
-2. [Official documentation](https://docs.erpnext.com/) - Extensive documentation for ERPNext.
-3. [Discussion Forum](https://discuss.frappe.io/c/erpnext/6) - Engage with the community of ERPNext users and service providers.
-4. [Telegram Group](https://erpnext_public.t.me) - Get instant help from huge community of users.
-
+1. [Frappe School](https://school.frappe.com) - Learn Frappe Framework and ERPNext in their online courses
+2. [Official documentation](https://docs.erpnext.com) - Learn ERPNext.
+3. [Discussion Forum](https://discuss.frappe.io) - For queries and discussions.
+4. [Telegram](https://t.me/erpnext) - For quick discussions.
 
 ## Contributing
 
 1. [Issue Guidelines](https://github.com/frappe/erpnext/wiki/Issue-Guidelines)
-2. [Report Security Vulnerabilities](https://erpnext.com/security)
-3. [Pull Request Requirements](https://github.com/frappe/erpnext/wiki/Contribution-Guidelines)
-4. [Translations](https://crowdin.com/project/frappe)
-
+2. [Report Security Issues](https://github.com/frappe/erpnext/wiki/Report-Security-Issues)
+3. [Pull Request Requirements](https://github.com/frappe/erpnext/wiki/Pull-Request-Requirements)
 
 ## Logo and Trademark Policy
 
-Please read our [Logo and Trademark Policy](TRADEMARK_POLICY.md).
+Please see our [Logo and Trademark Policy](TRADEMARK_POLICY.md).
 
 <br />
 <br />
-<div align="center" style="padding-top: 0.75rem;">
-	<a href="https://frappe.io" target="_blank">
+<div align="center">
+	<a href="https://frappe.io" target="_blank" rel="noopener noreferrer">
 		<picture>
-			<source media="(prefers-color-scheme: dark)" srcset="https://frappe.io/files/Frappe-white.png">
-			<img src="https://frappe.io/files/Frappe-black.png" alt="Frappe Technologies" height="28"/>
+			<source media="(prefers-color-scheme: dark)" srcset="https://frappe.io/files/frappe-white.svg">
+			<img src="https://frappe.io/files/frappe-logo.svg" alt="Frappe" height="28" />
 		</picture>
 	</a>
 </div>
